@@ -1,0 +1,89 @@
+from IPython.display import HTML, display
+
+html = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>Phone UI</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont}
+body{margin:0;background:#f5f6f8;display:flex;justify-content:center}
+.app{width:390px;min-height:100vh;background:#fdfdfd;border-radius:28px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.page{padding:16px;transition:.4s ease}
+.grid img{width:100%;border-radius:20px;margin-bottom:16px;box-shadow:0 10px 20px rgba(0,0,0,.1);cursor:pointer;transition:.3s}
+.grid img:active{transform:scale(.96)}
+.hidden{display:none}
+.phone-big{width:100%;border-radius:28px;box-shadow:0 15px 30px rgba(0,0,0,.15)}
+.pills{display:flex;gap:12px;margin:20px 0}
+.pill{flex:1;padding:12px;border-radius:999px;background:#eee;text-align:center;cursor:pointer;transition:.3s}
+.pill.active{background:#111;color:#fff;box-shadow:0 0 0 4px rgba(0,0,0,.1)}
+.value{text-align:center;font-size:32px;margin:20px 0}
+input[type=range]{width:100%}
+button{width:100%;padding:18px;border:none;border-radius:20px;font-size:18px;color:#fff;background:linear-gradient(135deg,#4facfe,#00f2fe);box-shadow:0 10px 30px rgba(0,150,255,.5);cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;justify-content:center;align-items:center;opacity:0;pointer-events:none;transition:.4s}
+.overlay.show{opacity:1;pointer-events:auto}
+.check{font-size:80px;color:#4cff4c}
+.confetti{position:absolute;width:8px;height:14px;background:red;animation:fall 2s linear infinite}
+@keyframes fall{from{top:-20px}to{top:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="page grid" id="page1">
+<img src="https://i.ibb.co/ch7g2dN7/1c015233861b325ee9491e17205698ab.jpg">
+<img src="https://i.ibb.co/5hh2Bcqj/8a310315ac5afc1d044502f35207ef37.jpg">
+<img src="https://i.ibb.co/dJgFFgG1/9a5db7176922acec13050de480c3c832.jpg">
+<img src="https://i.ibb.co/C5QVv3JD/78acfa16d0f1da5549941f6eb8b6e91d.jpg">
+<img src="https://i.ibb.co/RGG4ddzx/630d8108402e4d9fa4b340a102472f7f.jpg">
+<img src="https://i.ibb.co/4wcHsRQt/d8ef34b70ebdaaa7be4692c9283c08f0.jpg">
+</div>
+
+<div class="page hidden" id="page2">
+<img class="phone-big" id="big">
+<div class="pills">
+<div class="pill active">256 GB</div>
+<div class="pill">512 GB</div>
+<div class="pill">1 TB</div>
+</div>
+<div class="value" id="val">18</div>
+<input type="range" min="8" max="36" value="18" id="range">
+<button id="go">Get insights</button>
+</div>
+</div>
+
+<div class="overlay" id="overlay">
+<div class="check">✓</div>
+</div>
+
+<script>
+document.querySelectorAll('.grid img').forEach(img=>{
+ img.onclick=()=>{
+  document.getElementById('big').src=img.src;
+  page1.classList.add('hidden');
+  page2.classList.remove('hidden');
+ }
+})
+document.querySelectorAll('.pill').forEach(p=>{
+ p.onclick=()=>{
+  document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+  p.classList.add('active');
+ }
+})
+range.oninput=()=>val.textContent=range.value;
+go.onclick=()=>{
+ overlay.classList.add('show');
+ for(let i=0;i<30;i++){
+  let c=document.createElement('div');
+  c.className='confetti';
+  c.style.left=Math.random()*100+'%';
+  c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+  overlay.appendChild(c);
+ }
+}
+</script>
+</body>
+</html>
+"""
+display(HTML(html))
